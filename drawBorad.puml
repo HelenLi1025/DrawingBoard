@@ -1,0 +1,159 @@
+@startuml
+class lwp.Curve {
+~ void draw(Graphics2D)
+}
+class lwp.Cone {
+~ void draw(Graphics2D)
+}
+abstract class lwp.Graph {
+~ String type
+~ Color color
+~ float strokeWidth
+~ boolean fill
+~ Point start
+~ Point end
+~ String s
+~ BufferedImage image
+~ Font font
+~ void addPoint()
+~ {abstract}void draw(Graphics2D)
+}
+class lwp.Spray {
+~ ArrayList<Point> points
+~ void draw(Graphics2D)
+~ void addPoint()
+}
+class lwp.Main {
++ {static} void main(String[])
+- {static} void createGUI()
+}
+class lwp.FrmMain {
+~ JMenuBar menuBar
+~ JToolBar toolBar
+~ JButton[] buttons
+~ JButton colorButton
+~ JPanel toolPanel
+~ JToolBar toolSet
+~ JCheckBox fillCheckBox
+~ JSlider slider
+~ JLabel statusBar
+~ DrawPanel drawPanel
+~ JTextField jTextField
+~ String type
+~ Color color
+~ float strokeWidth
+~ float eraseStrockWidth
+~ float imageStrockWidth
+~ boolean fill
+~ Font font
+~ String f
+~ int size
+~ Point start
+~ Point end
+~ Graph graph
+~ ArrayList<Graph> graphArrayList
+~ BufferedImage image
+~ int current
+~ String[] buttonStrings
+~ String[] tipStrings
+~ void createNewGraph()
+~ void saveFile()
+~ void loadFile()
+}
+class lwp.FrmMain.DrawPanel {
+# void paintComponent(Graphics)
+}
+class lwp.FrmMain.MouseA {
++ void mousePressed(MouseEvent)
++ void mouseReleased(MouseEvent)
++ void mouseExited(MouseEvent)
+}
+class lwp.FrmMain.MouseB {
++ void mouseDragged(MouseEvent)
++ void mouseMoved(MouseEvent)
+}
+class lwp.FrmMain.ButtonListener {
++ void actionPerformed(ActionEvent)
+}
+class lwp.Crop {
+~ ArrayList<Point> points
+~ void draw(Graphics2D)
+~ void addPoint()
+}
+class lwp.Cylinder {
+~ void draw(Graphics2D)
+}
+class lwp.Image {
+~ void draw(Graphics2D)
+}
+class lwp.Pencil {
+~ ArrayList<Point> points
+~ void draw(Graphics2D)
+~ void addPoint()
+}
+class lwp.Word {
+~ void draw(Graphics2D)
+}
+class lwp.Eraser {
+~ ArrayList<Point> points
+~ void draw(Graphics2D)
+~ void addPoint()
+}
+class lwp.Rect {
+~ void draw(Graphics2D)
+}
+class lwp.RoundRect {
+~ void draw(Graphics2D)
+}
+class lwp.Parallelogram {
+~ void draw(Graphics2D)
+}
+class lwp.Circle {
+~ void draw(Graphics2D)
+}
+class lwp.Pentagon {
+~ void draw(Graphics2D)
+}
+class lwp.Cuboid {
+~ void draw(Graphics2D)
+}
+class lwp.Oval {
+~ void draw(Graphics2D)
+}
+class lwp.Triangle {
+~ void draw(Graphics2D)
+}
+class lwp.Line {
+~ void draw(Graphics2D)
+}
+
+
+lwp.Graph <|-- lwp.Curve
+lwp.Graph <|-- lwp.Cone
+java.io.Serializable <|.. lwp.Graph
+lwp.Graph <|-- lwp.Spray
+lwp.JFrame <|-- lwp.FrmMain
+lwp.FrmMain +.. lwp.FrmMain.DrawPanel
+lwp.JPanel <|-- lwp.FrmMain.DrawPanel
+lwp.FrmMain +.. lwp.FrmMain.MouseA
+lwp.MouseAdapter <|-- lwp.FrmMain.MouseA
+lwp.FrmMain +.. lwp.FrmMain.MouseB
+lwp.MouseMotionListener <|.. lwp.FrmMain.MouseB
+lwp.FrmMain +.. lwp.FrmMain.ButtonListener
+lwp.ActionListener <|.. lwp.FrmMain.ButtonListener
+lwp.Graph <|-- lwp.Crop
+lwp.Graph <|-- lwp.Cylinder
+lwp.Graph <|-- lwp.Image
+lwp.Graph <|-- lwp.Pencil
+lwp.Graph <|-- lwp.Word
+lwp.Graph <|-- lwp.Eraser
+lwp.Graph <|-- lwp.Rect
+lwp.Graph <|-- lwp.RoundRect
+lwp.Graph <|-- lwp.Parallelogram
+lwp.Graph <|-- lwp.Circle
+lwp.Graph <|-- lwp.Pentagon
+lwp.Graph <|-- lwp.Cuboid
+lwp.Graph <|-- lwp.Oval
+lwp.Graph <|-- lwp.Triangle
+lwp.Graph <|-- lwp.Line
+@enduml
